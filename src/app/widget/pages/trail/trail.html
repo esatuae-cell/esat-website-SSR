@@ -175,7 +175,6 @@ STEP 3: REVIEW
       <div class="review-box">
         <!-- USER INFO -->
         <h4>Personal Info</h4>
-
         <p><b>Name:</b> {{ form.value.fullName }}</p>
         <p><b>Email:</b> {{ form.value.email }}</p>
         <p><b>Phone:</b> {{ form.value.phone }}</p>
@@ -196,7 +195,6 @@ STEP 3: REVIEW
         <!-- ACTIONS -->
         <div class="mt-4 d-flex gap-2">
           <button class="btn btn-danger" (click)="editForm()">Edit</button>
-
           <button class="btn btn-success" (click)="submit()" [disabled]="loading()">
             <span *ngIf="!loading()">Confirm & Submit</span>
             <span *ngIf="loading()">Submitting...</span>

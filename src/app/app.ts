@@ -21,7 +21,6 @@ export const appRoutes = routes;
 })
 export class App implements OnInit, AfterViewInit {
   showAboutMenu = false;
-
   protected readonly title = signal('ESATWEBSITE');
 
   constructor(
@@ -38,7 +37,6 @@ export class App implements OnInit, AfterViewInit {
         once: true,
         offset: 120,
       });
-
       this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
         AOS.refresh();
       });
