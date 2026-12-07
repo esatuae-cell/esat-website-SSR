@@ -165,8 +165,22 @@
           </div>
 
           <div class="popup-footer">
-            <button type="submit" class="btn btn-primary me-2" [disabled]="applicationForm.invalid">
+            <!-- <button type="submit" class="btn btn-primary me-2" [disabled]="applicationForm.invalid">
               Submit Application
+            </button> -->
+            <button
+              type="submit"
+              [disabled]="isSubmitting"
+              [class.submitting]="isSubmitting"
+              (click)="submitApplication()"
+              class="btn btn-primary me-2"
+            >
+              <ng-container *ngIf="!isSubmitting"> Submit Application </ng-container>
+
+              <ng-container *ngIf="isSubmitting">
+                <span class="submit-spinner"></span>
+                Submitting...
+              </ng-container>
             </button>
 
             <button type="button" class="btn btn-secondary" (click)="showForm = false">

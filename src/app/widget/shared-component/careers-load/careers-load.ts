@@ -90,6 +90,7 @@ export class CareersLoad implements OnInit, OnDestroy {
 
   private readonly careerUploadApi =
     'https://api.esat.ae/wp-content/themes/ESAT/api/emailapi/career-fileupload.php';
+  isSubmitting: boolean | undefined;
 
   // ==================================================
   // Constructor
@@ -461,15 +462,32 @@ export class CareersLoad implements OnInit, OnDestroy {
   // ==================================================
 
   submitApplication(): void {
+    // Prevent multiple clicks
+    if (this.isSubmitting) {
+      console.warn('Application submission already in progress.');
+      return;
+    }
+
     // Validate form
     if (this.applicationForm.invalid || !this.selectedFile) {
       this.applicationForm.markAllAsTouched();
+
+      Swal.fire({
+        icon: 'warning',
+        title: 'Missing Information',
+        text: 'Please complete all required fields and upload your CV.',
+        confirmButtonText: 'OK',
+      });
+
       return;
     }
 
     if (!this.isBrowser) {
       return;
     }
+
+    // Lock submission immediately
+    this.isSubmitting = true;
 
     // Prepare FormData
     const formData = new FormData();
@@ -485,7 +503,14 @@ export class CareersLoad implements OnInit, OnDestroy {
 
     this.http
       .post<any>(this.careerUploadApi, formData)
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        takeUntil(this.destroy$),
+
+        // Always unlock after request completes or fails
+        finalize(() => {
+          this.isSubmitting = false;
+        }),
+      )
       .subscribe({
         next: (response) => {
           console.log('Career API response:', response);
