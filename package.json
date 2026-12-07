@@ -35,7 +35,7 @@
     "sweetalert2": "^11.26.25",
     "swiper": "^14.0.5",
     "tslib": "^2.3.0",
-    "undici": "^7.30.1",
+    "undici": "^7.30.5",
     "wowjs": "^1.1.3"
   },
   "devDependencies": {
