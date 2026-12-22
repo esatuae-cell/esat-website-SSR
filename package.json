@@ -67,6 +67,7 @@
     "css-what": "^8.1.0",
     "@hono/node-server": "2.1.11",
     "parse5": "^8.1.1",
-    "@sigstore/verify": "$@sigstore/verify"
+    "@sigstore/verify": "$@sigstore/verify",
+    "hono": "4.13.27"
   }
 }
