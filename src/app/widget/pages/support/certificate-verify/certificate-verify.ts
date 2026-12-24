@@ -1,11 +1,6 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
-import {
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -32,7 +27,7 @@ export class CertificateVerify {
     private router: Router,
     private _location: Location,
     public $rootScope: RootServices,
-    @Inject(PLATFORM_ID) private platformId: object
+    @Inject(PLATFORM_ID) private platformId: object,
   ) {
     this.createForm();
   }
@@ -42,10 +37,7 @@ export class CertificateVerify {
   // ✅ Form initialization
   createForm() {
     this.angForm = this.fb.group({
-      uname: [
-        'ESAT-XX-TR-00X',
-        [Validators.required, Validators.minLength(14)],
-      ],
+      uname: ['ESAT-XX-TR-00X', [Validators.required, Validators.minLength(14)]],
     });
   }
 
@@ -89,9 +81,7 @@ export class CertificateVerify {
     }
 
     try {
-      const blob = await firstValueFrom(
-        this.http.get(this.cerurl, { responseType: 'blob' })
-      );
+      const blob = await firstValueFrom(this.http.get(this.cerurl, { responseType: 'blob' }));
 
       const blobUrl = window.URL.createObjectURL(blob);
 
